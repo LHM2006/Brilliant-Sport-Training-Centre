@@ -9,9 +9,13 @@ backup() {
   echo "Backup performed at $(date)" >> /workspaces/Brilliant-Sport-Training-Centre/backup.log
 }
 
-# Run the backup function when the script is executed
+# Set the trap to ensure backup runs on exit (when script exits or terminal is closed)
+trap 'backup; exit' EXIT
+
+# Run the backup function immediately
 backup
 
-# Set trap to run backup when the terminal session is closed (exit)
-trap backup EXIT
+# This ensures the script exits after running the backup
+exit
+
 
